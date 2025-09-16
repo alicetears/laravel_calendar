@@ -53,27 +53,54 @@
                 <div class="timeline-header">
                     <table class="timeline-table">
                         <tr>
-                            <td class="year-header" colspan="3">2567</td>
-                            <td class="year-header" colspan="9">2568</td>
+                            @php
+                                $yearGroups = [];
+                                $currentYear = null;
+                                $yearCount = 0;
+                                
+                                foreach ($timelineData['months'] as $month) {
+                                    if ($currentYear !== $month['year']) {
+                                        if ($currentYear !== null) {
+                                            $yearGroups[] = [
+                                                'year' => $currentYear,
+                                                'buddhist_year' => $currentYear + 543,
+                                                'count' => $yearCount
+                                            ];
+                                        }
+                                        $currentYear = $month['year'];
+                                        $yearCount = 1;
+                                    } else {
+                                        $yearCount++;
+                                    }
+                                }
+                                
+                                // Add the last year group
+                                if ($currentYear !== null) {
+                                    $yearGroups[] = [
+                                        'year' => $currentYear,
+                                        'buddhist_year' => $currentYear + 543,
+                                        'count' => $yearCount
+                                    ];
+                                }
+                            @endphp
+                            
+                            @foreach($yearGroups as $yearGroup)
+                                <td class="year-header" colspan="{{ $yearGroup['count'] }}">{{ $yearGroup['buddhist_year'] }}</td>
+                            @endforeach
                         </tr>
                         <tr>
-                            <td class="month-cell"><div class="month-label">ต.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">พ.ย.</div></td>
-                            <td class="month-cell"><div class="month-label">ธ.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">ม.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">ก.พ.</div></td>
-                            <td class="month-cell"><div class="month-label">มี.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">เม.ย.</div></td>
-                            <td class="month-cell"><div class="month-label">พ.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">มิ.ย.</div></td>
-                            <td class="month-cell"><div class="month-label">ก.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">ส.ค.</div></td>
-                            <td class="month-cell"><div class="month-label">ก.ย.</div></td>
+                            @foreach($timelineData['months'] as $month)
+                                <td class="month-cell">
+                                    <div class="month-label">{{ $month['thai_month'] }}</div>
+                                </td>
+                            @endforeach
                         </tr>
                     </table>
                 </div>
 
-                <div class="timeline-grid">
+                <div class="timeline-grid" 
+                     data-start-date="{{ $timelineData['start_date'] }}" 
+                     data-end-date="{{ $timelineData['end_date'] }}">
                     <div class="grid-line"></div>
                     <div id="timeline-events">
                         @foreach($events as $index => $event)

@@ -33,9 +33,45 @@ function calculateTimelinePositions() {
     const timelineContainer = $('.timeline-grid');
     const timelineWidth = timelineContainer.width();
     
-    // Define the timeline period (October 2024 to September 2025)
-    const startDate = new Date('2024-10-01');
-    const endDate = new Date('2025-09-30');
+    // Get timeline period from data attributes
+    const startDateStr = timelineContainer.data('start-date');
+    const endDateStr = timelineContainer.data('end-date');
+    
+    if (!startDateStr || !endDateStr) {
+        console.warn('Timeline dates not found, using default period');
+        // Fallback to default period
+        const startDate = new Date('2024-10-01');
+        const endDate = new Date('2025-09-30');
+        const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+        const pixelsPerDay = timelineWidth / totalDays;
+        
+        $('.event-bar').each(function() {
+            const $this = $(this);
+            const eventStartDateStr = $this.data('startdate');
+            const eventEndDateStr = $this.data('enddate');
+            
+            if (eventStartDateStr && eventEndDateStr) {
+                const eventStartDate = new Date(eventStartDateStr);
+                const eventEndDate = new Date(eventEndDateStr);
+                
+                const daysFromStart = Math.ceil((eventStartDate - startDate) / (1000 * 60 * 60 * 24));
+                const eventDuration = Math.ceil((eventEndDate - eventStartDate) / (1000 * 60 * 60 * 24)) + 1;
+                
+                const leftPosition = Math.max(0, daysFromStart * pixelsPerDay);
+                const eventWidth = Math.max(150, eventDuration * pixelsPerDay);
+                
+                $this.css({
+                    'left': `${leftPosition}px`,
+                    'width': `${eventWidth}px`
+                });
+            }
+        });
+        return;
+    }
+    
+    // Use dynamic timeline period
+    const startDate = new Date(startDateStr);
+    const endDate = new Date(endDateStr);
     const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
     
     // Calculate pixels per day
@@ -43,12 +79,12 @@ function calculateTimelinePositions() {
     
     $('.event-bar').each(function() {
         const $this = $(this);
-        const startDateStr = $this.data('startdate');
-        const endDateStr = $this.data('enddate');
+        const eventStartDateStr = $this.data('startdate');
+        const eventEndDateStr = $this.data('enddate');
         
-        if (startDateStr && endDateStr) {
-            const eventStartDate = new Date(startDateStr);
-            const eventEndDate = new Date(endDateStr);
+        if (eventStartDateStr && eventEndDateStr) {
+            const eventStartDate = new Date(eventStartDateStr);
+            const eventEndDate = new Date(eventEndDateStr);
             
             // Calculate position from timeline start
             const daysFromStart = Math.ceil((eventStartDate - startDate) / (1000 * 60 * 60 * 24));

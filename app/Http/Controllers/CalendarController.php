@@ -30,7 +30,79 @@ class CalendarController extends Controller
             ]
         ];
 
-        return view('calendar.index', compact('events', 'categories'));
+        // Calculate timeline period from events
+        $timelineData = $this->calculateTimelinePeriod($events);
+
+        return view('calendar.index', compact('events', 'categories', 'timelineData'));
+    }
+
+    /**
+     * Calculate timeline period from events
+     */
+    private function calculateTimelinePeriod($events)
+    {
+        if ($events->isEmpty()) {
+            // Default period if no events
+            return [
+                'start_date' => '2024-10-01',
+                'end_date' => '2025-09-30',
+                'start_year' => 2024,
+                'end_year' => 2025,
+                'months' => $this->generateMonths(2024, 10, 2025, 9)
+            ];
+        }
+
+        // Find min and max dates from events
+        $startDate = $events->min('start_date');
+        $endDate = $events->max('end_date');
+
+        // Convert to Carbon instances
+        $start = \Carbon\Carbon::parse($startDate);
+        $end = \Carbon\Carbon::parse($endDate);
+
+        // Generate months array
+        $months = $this->generateMonths($start->year, $start->month, $end->year, $end->month);
+
+        return [
+            'start_date' => $start->format('Y-m-d'),
+            'end_date' => $end->format('Y-m-d'),
+            'start_year' => $start->year,
+            'end_year' => $end->year,
+            'months' => $months
+        ];
+    }
+
+    /**
+     * Generate months array for timeline
+     */
+    private function generateMonths($startYear, $startMonth, $endYear, $endMonth)
+    {
+        $months = [];
+        $thaiMonths = [
+            1 => 'ม.ค.', 2 => 'ก.พ.', 3 => 'มี.ค.', 4 => 'เม.ย.',
+            5 => 'พ.ค.', 6 => 'มิ.ย.', 7 => 'ก.ค.', 8 => 'ส.ค.',
+            9 => 'ก.ย.', 10 => 'ต.ค.', 11 => 'พ.ย.', 12 => 'ธ.ค.'
+        ];
+
+        $currentYear = $startYear;
+        $currentMonth = $startMonth;
+
+        while ($currentYear < $endYear || ($currentYear == $endYear && $currentMonth <= $endMonth)) {
+            $months[] = [
+                'year' => $currentYear,
+                'month' => $currentMonth,
+                'thai_month' => $thaiMonths[$currentMonth],
+                'buddhist_year' => $currentYear + 543
+            ];
+
+            $currentMonth++;
+            if ($currentMonth > 12) {
+                $currentMonth = 1;
+                $currentYear++;
+            }
+        }
+
+        return $months;
     }
 
     /**
