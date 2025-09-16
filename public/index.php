@@ -116,6 +116,70 @@ $events = [
     ]
 ];
 
+// Calculate timeline period dynamically from events
+function calculateTimelinePeriod($events) {
+    if (empty($events)) {
+        return [
+            'start_date' => '2024-10-01',
+            'end_date' => '2025-09-30',
+            'start_year' => 2024,
+            'end_year' => 2025,
+            'months' => generateMonths(2024, 10, 2025, 9)
+        ];
+    }
+
+    // Find min and max dates from events
+    $startDates = array_column($events, 'start_date');
+    $endDates = array_column($events, 'end_date');
+    
+    $startDate = min($startDates);
+    $endDate = max($endDates);
+
+    $start = new DateTime($startDate);
+    $end = new DateTime($endDate);
+
+    return [
+        'start_date' => $start->format('Y-m-d'),
+        'end_date' => $end->format('Y-m-d'),
+        'start_year' => $start->format('Y'),
+        'end_year' => $end->format('Y'),
+        'months' => generateMonths($start->format('Y'), $start->format('n'), $end->format('Y'), $end->format('n'))
+    ];
+}
+
+// Generate months array for timeline
+function generateMonths($startYear, $startMonth, $endYear, $endMonth) {
+    $months = [];
+    $thaiMonths = [
+        1 => 'ม.ค.', 2 => 'ก.พ.', 3 => 'มี.ค.', 4 => 'เม.ย.',
+        5 => 'พ.ค.', 6 => 'มิ.ย.', 7 => 'ก.ค.', 8 => 'ส.ค.',
+        9 => 'ก.ย.', 10 => 'ต.ค.', 11 => 'พ.ย.', 12 => 'ธ.ค.'
+    ];
+
+    $currentYear = $startYear;
+    $currentMonth = $startMonth;
+
+    while ($currentYear < $endYear || ($currentYear == $endYear && $currentMonth <= $endMonth)) {
+        $months[] = [
+            'year' => $currentYear,
+            'month' => $currentMonth,
+            'thai_month' => $thaiMonths[$currentMonth],
+            'buddhist_year' => $currentYear + 543
+        ];
+
+        $currentMonth++;
+        if ($currentMonth > 12) {
+            $currentMonth = 1;
+            $currentYear++;
+        }
+    }
+
+    return $months;
+}
+
+// Calculate timeline data
+$timelineData = calculateTimelinePeriod($events);
+
 $categories = [
     'budget_review' => [
         'name' => 'การทบทวนและวางแผนงบประมาณ',
@@ -133,8 +197,29 @@ $categories = [
 
 // Route handling
 if (empty($path) || $path === 'index.php') {
-    // Main calendar page
+    // Main calendar page - pass data to view
+    $viewData = [
+        'events' => $events,
+        'categories' => $categories,
+        'timelineData' => $timelineData
+    ];
+    
+    // Simple template rendering
+    ob_start();
     include __DIR__ . '/../resources/views/calendar/index.blade.php';
+    $content = ob_get_clean();
+    
+    // Replace Blade syntax with PHP
+    $content = preg_replace('/@php\s*(.*?)\s*@endphp/s', '<?php $1 ?>', $content);
+    $content = preg_replace('/@foreach\s*\(\s*([^)]+)\s*\)/', '<?php foreach($1): ?>', $content);
+    $content = preg_replace('/@endforeach/', '<?php endforeach; ?>', $content);
+    $content = preg_replace('/\{\{\s*([^}]+)\s*\}\}/', '<?php echo $1; ?>', $content);
+    
+    // Extract variables for use in template
+    extract($viewData);
+    
+    // Evaluate the template
+    eval('?>' . $content);
 } elseif ($path === 'calendar/events' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     // API endpoint for events
     header('Content-Type: application/json');
