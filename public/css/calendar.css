@@ -1,0 +1,509 @@
+/* Thai Budget Calendar Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Sarabun', 'Kanit', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.part-head h3 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.C3-Color {
+    color: #3498db;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.C2-BOcolor {
+    border-color: #e74c3c;
+    border-width: 2px;
+    margin: 20px 0;
+}
+
+/* Button Styles */
+.box-btn {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.C4-BGcolor {
+    background-color: #2c3e50;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    margin: 5px;
+    transition: background-color 0.3s;
+}
+
+.C4-BGcolor:hover {
+    background-color: #34495e;
+    color: white;
+    text-decoration: none;
+}
+
+/* Status Legend */
+.part-status {
+    background-color: #2c3e50;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.box-status {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.box-status div {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 500;
+}
+
+.box-status span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+/* Main Calendar Layout */
+.calendar-container {
+    display: flex;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Left Sidebar */
+.sidebar {
+    width: 350px;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    overflow-y: auto;
+    max-height: 600px;
+}
+
+.sidebar h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.event-item {
+    background: rgba(255,255,255,0.1);
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #e74c3c;
+}
+
+.event-number {
+    background-color: #e74c3c;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.event-date {
+    color: #e74c3c;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.event-description {
+    color: white;
+    line-height: 1.4;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.read-more {
+    background-color: #3498db;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Main Timeline Area */
+.timeline-area {
+    flex: 1;
+    background-color: #ecf0f1;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+/* Timeline Header - Single Row Table */
+.timeline-header {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-width: 800px;
+}
+
+.timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ecf0f1;
+    border-radius: 6px;
+    border: 2px solid #bdc3c7;
+    overflow: hidden;
+}
+
+.year-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-right: 1px solid #2980b9;
+    vertical-align: middle;
+}
+
+.year-header:last-child {
+    border-right: none;
+}
+
+.month-cell {
+    padding: 0;
+    border-right: 1px solid #bdc3c7;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.month-cell:last-child {
+    border-right: none;
+}
+
+.month-label {
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    border: 1px solid #d5dbdb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.month-label:hover {
+    background: linear-gradient(135deg, #e8f4f8, #d5f4e6);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Timeline Grid */
+.timeline-grid {
+    position: relative;
+    min-height: 500px;
+    min-width: 800px;
+}
+
+.grid-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #bdc3c7;
+    z-index: 1;
+}
+
+.event-bar {
+    position: absolute;
+    height: 70px;
+    border: 2px solid #e74c3c;
+    border-radius: 4px;
+    background: white;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 2;
+    min-width: 150px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.event-bar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.event-bar.active {
+    border-width: 3px;
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+.event-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+}
+
+.event-bar .event-date {
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: #e74c3c;
+}
+
+.event-bar .event-description {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Popup Styles */
+.popup_gantt_chart {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup_gantt_chart .box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close_popup_gantt_chart {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #7f8c8d;
+    transition: color 0.3s;
+}
+
+.close_popup_gantt_chart:hover {
+    color: #e74c3c;
+}
+
+.popup_gantt_chart .b-date {
+    color: #e74c3c;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.popup_gantt_chart .b-detail {
+    color: #2c3e50;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.file {
+    border-top: 1px solid #ecf0f1;
+    padding-top: 15px;
+}
+
+.file span {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-right: 10px;
+}
+
+.file div {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.file div span {
+    background-color: #3498db;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.file div span:hover {
+    background-color: #2980b9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendar-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        max-height: 300px;
+    }
+    
+    .timeline-header {
+        padding: 10px;
+    }
+    
+    .timeline-table {
+        font-size: 0.8rem;
+    }
+    
+    .year-header {
+        padding: 10px 5px;
+        font-size: 1rem;
+    }
+    
+    .month-label {
+        padding: 8px 4px;
+        font-size: 0.8rem;
+    }
+    
+    .event-bar {
+        height: 60px;
+        min-width: 120px;
+    }
+    
+    .event-bar .event-description {
+        font-size: 0.6rem;
+        -webkit-line-clamp: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .timeline-table {
+        font-size: 0.7rem;
+    }
+    
+    .year-header {
+        padding: 8px 3px;
+        font-size: 0.9rem;
+    }
+    
+    .month-label {
+        padding: 6px 2px;
+        font-size: 0.7rem;
+    }
+    
+    .event-bar {
+        height: 50px;
+        min-width: 100px;
+    }
+    
+    .event-bar .event-description {
+        font-size: 0.55rem;
+        -webkit-line-clamp: 2;
+    }
+}
+
+/* Animation Classes */
+.os-animation {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Utility Classes */
+.Lmobile-p {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Share functionality */
+#divShared {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#txtLink {
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.closeShared {
+    background-color: #e74c3c !important;
+}
+
+.closeShared:hover {
+    background-color: #c0392b !important;
+}
