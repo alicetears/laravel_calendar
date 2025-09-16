@@ -16,16 +16,16 @@ class CalendarController extends Controller
         
         // Group events by category for the legend
         $categories = [
-            'budget_review' => [
-                'name' => 'การทบทวนและวางแผนงบประมาณ',
+            'planning' => [
+                'name' => 'การวางแผนและวิเคราะห์',
                 'color' => '#ff595e'
             ],
-            'budget_preparation' => [
-                'name' => 'การจัดทำงบประมาณ',
+            'development' => [
+                'name' => 'การพัฒนาและทดสอบ',
                 'color' => '#ffca3a'
             ],
-            'budget_approval' => [
-                'name' => 'การอนุมัติงบประมาณ',
+            'presentation' => [
+                'name' => 'การนำเสนอและส่งมอบ',
                 'color' => '#8ac926'
             ]
         ];
@@ -149,7 +149,7 @@ class CalendarController extends Controller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'color' => 'required|string|regex:/^#[0-9A-Fa-f]{6}$/',
-            'category' => 'required|in:budget_review,budget_preparation,budget_approval',
+            'category' => 'required|in:planning,development,presentation',
             'order' => 'nullable|integer|min:0'
         ]);
 
@@ -175,7 +175,7 @@ class CalendarController extends Controller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'color' => 'required|string|regex:/^#[0-9A-Fa-f]{6}$/',
-            'category' => 'required|in:budget_review,budget_preparation,budget_approval',
+            'category' => 'required|in:planning,development,presentation',
             'order' => 'nullable|integer|min:0'
         ]);
 

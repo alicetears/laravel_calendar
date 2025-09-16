@@ -34,9 +34,9 @@ class CalendarEvent extends Model
     public function getCategoryNameAttribute()
     {
         return match($this->category) {
-            'budget_review' => 'การทบทวนและวางแผนงบประมาณ',
-            'budget_preparation' => 'การจัดทำงบประมาณ',
-            'budget_approval' => 'การอนุมัติงบประมาณ',
+            'planning' => 'การวางแผนและวิเคราะห์',
+            'development' => 'การพัฒนาและทดสอบ',
+            'presentation' => 'การนำเสนอและส่งมอบ',
             default => 'ไม่ระบุ'
         };
     }

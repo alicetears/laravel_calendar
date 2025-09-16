@@ -102,6 +102,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     overflow: hidden;
+    height: 600px; /* กำหนดความสูงรวมของ container */
 }
 
 /* Left Sidebar */
@@ -111,7 +112,7 @@ body {
     color: white;
     padding: 20px;
     overflow-y: auto;
-    max-height: 600px;
+    height: 100%; /* ใช้ความสูงเต็มของ container */
 }
 
 .sidebar h2 {
@@ -171,6 +172,8 @@ body {
     background-color: #ecf0f1;
     padding: 20px;
     overflow-x: auto;
+    overflow-y: auto; /* เพิ่มการเลื่อนแนวตั้ง */
+    height: 100%; /* ใช้ความสูงเต็มของ container */
 }
 
 /* Timeline Header - Single Row Table */
@@ -322,6 +325,9 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    /* Ensure proper centering */
+    margin: 0;
+    padding: 0;
 }
 
 .popup_gantt_chart .box {
@@ -333,6 +339,9 @@ body {
     max-height: 80vh;
     overflow-y: auto;
     position: relative;
+    /* Ensure the box is centered */
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .close_popup_gantt_chart {
@@ -398,11 +407,17 @@ body {
 @media (max-width: 768px) {
     .calendar-container {
         flex-direction: column;
+        height: auto; /* ยกเลิกการจำกัดความสูงบน mobile */
     }
     
     .sidebar {
         width: 100%;
+        height: auto; /* ยกเลิกการจำกัดความสูงบน mobile */
         max-height: 300px;
+    }
+    
+    .timeline-area {
+        height: auto; /* ยกเลิกการจำกัดความสูงบน mobile */
     }
     
     .timeline-header {

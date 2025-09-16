@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ปฏิทินงบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569</title>
+    <title>ปฏิทินโปรเจคและกิจกรรม</title>
     <style>
+        /* Thai Budget Calendar Styles */
+
         * {
             margin: 0;
             padding: 0;
@@ -62,7 +64,6 @@
             display: inline-block;
             margin: 5px;
             transition: background-color 0.3s;
-            cursor: pointer;
         }
 
         .C4-BGcolor:hover {
@@ -108,6 +109,7 @@
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             overflow: hidden;
+            height: 600px;
         }
 
         /* Left Sidebar */
@@ -117,7 +119,7 @@
             color: white;
             padding: 20px;
             overflow-y: auto;
-            max-height: 600px;
+            height: 100%;
         }
 
         .sidebar h2 {
@@ -177,9 +179,11 @@
             background-color: #ecf0f1;
             padding: 20px;
             overflow-x: auto;
+            overflow-y: auto;
+            height: 100%;
         }
 
-        /* Timeline Header */
+        /* Timeline Header - Single Row Table */
         .timeline-header {
             background: white;
             border-radius: 8px;
@@ -189,31 +193,7 @@
             min-width: 800px;
         }
 
-        .header-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .year-cell {
-            width: 50%;
-            vertical-align: top;
-            padding: 0 10px;
-        }
-
-        .year-label {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            text-align: center;
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .months-table {
+        .timeline-table {
             width: 100%;
             border-collapse: collapse;
             background: #ecf0f1;
@@ -222,10 +202,26 @@
             overflow: hidden;
         }
 
+        .year-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-right: 1px solid #2980b9;
+            vertical-align: middle;
+        }
+
+        .year-header:last-child {
+            border-right: none;
+        }
+
         .month-cell {
-            width: 33.33%;
             padding: 0;
             border-right: 1px solid #bdc3c7;
+            text-align: center;
+            vertical-align: middle;
         }
 
         .month-cell:last-child {
@@ -256,7 +252,7 @@
         /* Timeline Grid */
         .timeline-grid {
             position: relative;
-            min-height: 400px;
+            min-height: 500px;
             min-width: 800px;
         }
 
@@ -272,18 +268,19 @@
 
         .event-bar {
             position: absolute;
-            height: 50px;
+            height: 70px;
             border: 2px solid #e74c3c;
             border-radius: 4px;
             background: white;
-            padding: 8px 12px;
+            padding: 6px 10px;
             cursor: pointer;
             transition: all 0.3s;
             z-index: 2;
-            min-width: 100px;
+            min-width: 150px;
             display: flex;
             align-items: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
         }
 
         .event-bar:hover {
@@ -301,22 +298,26 @@
             flex-direction: column;
             justify-content: center;
             height: 100%;
+            width: 100%;
         }
 
         .event-bar .event-date {
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
+            color: #e74c3c;
         }
 
         .event-bar .event-description {
-            font-size: 0.75rem;
-            line-height: 1.3;
+            font-size: 0.65rem;
+            line-height: 1.2;
             overflow: hidden;
             text-overflow: ellipsis;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
+            color: #2c3e50;
+            font-weight: 500;
         }
 
         /* Popup Styles */
@@ -331,6 +332,8 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            margin: 0;
+            padding: 0;
         }
 
         .popup_gantt_chart .box {
@@ -342,6 +345,8 @@
             max-height: 80vh;
             overflow-y: auto;
             position: relative;
+            margin: 0 auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
         .close_popup_gantt_chart {
@@ -375,62 +380,71 @@
         @media (max-width: 768px) {
             .calendar-container {
                 flex-direction: column;
+                height: auto;
             }
             
             .sidebar {
                 width: 100%;
+                height: auto;
                 max-height: 300px;
+            }
+            
+            .timeline-area {
+                height: auto;
             }
             
             .timeline-header {
                 padding: 10px;
             }
             
-            .header-table {
-                display: block;
+            .timeline-table {
+                font-size: 0.8rem;
             }
             
-            .header-table tr {
-                display: block;
-                margin-bottom: 15px;
-            }
-            
-            .year-cell {
-                display: block;
-                width: 100%;
-                padding: 0;
-                margin-bottom: 15px;
-            }
-            
-            .year-label {
-                font-size: 1.5rem;
-                padding: 8px;
-            }
-            
-            .months-table {
-                width: 100%;
+            .year-header {
+                padding: 10px 5px;
+                font-size: 1rem;
             }
             
             .month-label {
                 padding: 8px 4px;
                 font-size: 0.8rem;
             }
+            
+            .event-bar {
+                height: 60px;
+                min-width: 120px;
+            }
+            
+            .event-bar .event-description {
+                font-size: 0.6rem;
+                -webkit-line-clamp: 2;
+            }
         }
 
         @media (max-width: 480px) {
-            .months-table tr {
-                display: block;
+            .timeline-table {
+                font-size: 0.7rem;
             }
             
-            .month-cell {
-                display: inline-block;
-                width: 33.33%;
-                border-right: 1px solid #bdc3c7;
+            .year-header {
+                padding: 8px 3px;
+                font-size: 0.9rem;
             }
             
             .month-label {
                 padding: 6px 2px;
-                font-size: 0.75rem;
+                font-size: 0.7rem;
+            }
+            
+            .event-bar {
+                height: 50px;
+                min-width: 100px;
+            }
+            
+            .event-bar .event-description {
+                font-size: 0.55rem;
+                -webkit-line-clamp: 2;
             }
         }
     </style>
@@ -438,10 +452,10 @@
 <body>
     <div class="container">
         <div class="part-head">
-            <h3>ปฏิทินงบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569 (ฉบับปรับปรุง) มติ ครม. ๑๘ มีนาคม ๒๕๖๘</h3>
-            <p class="C3-Color">หมายเหตุ ตามรัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560
-- สภาผู้แทนราษฎรมีเวลาพิจารณาให้แล้วเสร็จภายใน 105 วัน วัน นับตั้งแต่วันที่ร่างพระราชบัญญัติฯ มาถึงสภาผู้แทนราษฎร
-- วุฒิสภามีเวลาพิจารณาให้ความเห็นชอบหรือไม่ให้ความเห็นชอบภายใน 20 วันนับตั้งแต่วันที่ร่างพระราชบัญญัติฯ นั้น มาถึงวุฒิสภา</p>
+            <h3>ปฏิทินโปรเจคและกิจกรรมประจำปี 2568</h3>
+            <p class="C3-Color">ปฏิทินแสดงแผนงานและกิจกรรมต่างๆ ขององค์กร
+- แสดงการวางแผน การพัฒนา และการนำเสนอโปรเจคต่างๆ
+- สามารถติดตามความคืบหน้าและกำหนดการได้อย่างชัดเจน</p>
             <hr class="C2-BOcolor">
         </div>
         
@@ -452,9 +466,15 @@
         
         <div class="part-status">
             <div class="box-status">
-                <div data-color="#ff595e"><span style="background: #ff595e;"></span>การทบทวนและวางแผนงบประมาณ</div>
-                <div data-color="#ffca3a"><span style="background: #ffca3a;"></span>การจัดทำงบประมาณ</div>
-                <div data-color="#8ac926"><span style="background: #8ac926;"></span>การอนุมัติงบประมาณ</div>
+                <div data-color="#ff595e">
+                    <span style="background: #ff595e;"></span>การวางแผนและวิเคราะห์
+                </div>
+                <div data-color="#ffca3a">
+                    <span style="background: #ffca3a;"></span>การพัฒนาและทดสอบ
+                </div>
+                <div data-color="#8ac926">
+                    <span style="background: #8ac926;"></span>การนำเสนอและส่งมอบ
+                </div>
             </div>
         </div>
 
@@ -463,53 +483,173 @@
             <div class="sidebar">
                 <h2>รายการกิจกรรม</h2>
                 <div id="sidebar-events">
-                    <!-- Events will be populated by JavaScript -->
+                    <div class="event-item" data-event-id="1">
+                        <div class="event-number">1</div>
+                        <div class="event-date">17 ธ.ค. 2567</div>
+                        <div class="event-description">การประชุมทีมวางแผนโปรเจคใหม่</div>
+                        <div class="read-more" data-event-id="1">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="2">
+                        <div class="event-number">2</div>
+                        <div class="event-date">22 ต.ค. 2567 - 28 ม.ค. 2568</div>
+                        <div class="event-description">การวิเคราะห์และวิจัยตลาด</div>
+                        <div class="read-more" data-event-id="2">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="3">
+                        <div class="event-number">3</div>
+                        <div class="event-date">22 ต.ค. 2567 - 31 ม.ค. 2568</div>
+                        <div class="event-description">การสำรวจพื้นที่และชุมชน</div>
+                        <div class="read-more" data-event-id="3">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="4">
+                        <div class="event-number">4</div>
+                        <div class="event-date">22 ต.ค. 2567 - 3 ธ.ค. 2567</div>
+                        <div class="event-description">การกำหนดกลยุทธ์และแผนการดำเนินงาน</div>
+                        <div class="read-more" data-event-id="4">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="5">
+                        <div class="event-number">5</div>
+                        <div class="event-date">11 ธ.ค. 2567 - 31 ม.ค. 2568</div>
+                        <div class="event-description">การจัดทำแผนบูรณาการ</div>
+                        <div class="read-more" data-event-id="5">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="6">
+                        <div class="event-number">6</div>
+                        <div class="event-date">22 ต.ค. 2567 - 24 ธ.ค. 2567</div>
+                        <div class="event-description">การจัดทำแผนระยะปานกลาง</div>
+                        <div class="read-more" data-event-id="6">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="7">
+                        <div class="event-number">7</div>
+                        <div class="event-date">24 ธ.ค. 2567 - 15 ม.ค. 2568</div>
+                        <div class="event-description">การประมาณการรายได้และกำหนดนโยบาย</div>
+                        <div class="read-more" data-event-id="7">อ่านต่อ...</div>
+                    </div>
+                    <div class="event-item" data-event-id="8">
+                        <div class="event-number">8</div>
+                        <div class="event-date">1 ธ.ค. 2567 - 31 ม.ค. 2568</div>
+                        <div class="event-description">การจัดทำรายละเอียดโปรเจค</div>
+                        <div class="read-more" data-event-id="8">อ่านต่อ...</div>
+                    </div>
                 </div>
             </div>
 
             <!-- Main Timeline Area -->
             <div class="timeline-area">
                 <div class="timeline-header">
-                    <table class="header-table">
+                    <table class="timeline-table">
                         <tr>
-                            <td class="year-cell">
-                                <div class="year-label">2567</div>
-                                <table class="months-table">
-                                    <tr>
-                                        <td class="month-cell"><div class="month-label">ต.ค.</div></td>
-                                        <td class="month-cell"><div class="month-label">พ.ย.</div></td>
-                                        <td class="month-cell"><div class="month-label">ธ.ค.</div></td>
-                                    </tr>
-                                </table>
-                            </td>
-                            <td class="year-cell">
-                                <div class="year-label">2568</div>
-                                <table class="months-table">
-                                    <tr>
-                                        <td class="month-cell"><div class="month-label">ม.ค.</div></td>
-                                        <td class="month-cell"><div class="month-label">ก.พ.</div></td>
-                                        <td class="month-cell"><div class="month-label">มี.ค.</div></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="month-cell"><div class="month-label">เม.ย.</div></td>
-                                        <td class="month-cell"><div class="month-label">พ.ค.</div></td>
-                                        <td class="month-cell"><div class="month-label">มิ.ย.</div></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="month-cell"><div class="month-label">ก.ค.</div></td>
-                                        <td class="month-cell"><div class="month-label">ส.ค.</div></td>
-                                        <td class="month-cell"><div class="month-label">ก.ย.</div></td>
-                                    </tr>
-                                </table>
-                            </td>
+                            <td class="year-header" colspan="3">2567</td>
+                            <td class="year-header" colspan="1">2568</td>
+                        </tr>
+                        <tr>
+                            <td class="month-cell"><div class="month-label">ต.ค.</div></td>
+                            <td class="month-cell"><div class="month-label">พ.ย.</div></td>
+                            <td class="month-cell"><div class="month-label">ธ.ค.</div></td>
+                            <td class="month-cell"><div class="month-label">ม.ค.</div></td>
                         </tr>
                     </table>
                 </div>
 
-                <div class="timeline-grid">
+                <div class="timeline-grid" data-start-date="2024-10-22" data-end-date="2025-01-31">
                     <div class="grid-line"></div>
                     <div id="timeline-events">
-                        <!-- Timeline events will be populated by JavaScript -->
+                        <div class="event-bar" 
+                             data-startdate="2024-12-17" 
+                             data-enddate="2024-12-17" 
+                             data-id="1" 
+                             data-color="#ff595e" 
+                             title="การประชุมทีมวางแผนโปรเจคใหม่" 
+                             style="border-color: #ff595e; top: 10px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">17 ธ.ค. 2567</div>
+                                <div class="event-description">การประชุมทีมวางแผนโปรเจคใหม่</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-10-22" 
+                             data-enddate="2025-01-28" 
+                             data-id="2" 
+                             data-color="#ff595e" 
+                             title="การวิเคราะห์และวิจัยตลาด" 
+                             style="border-color: #ff595e; top: 90px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">22 ต.ค. 2567 - 28 ม.ค. 2568</div>
+                                <div class="event-description">การวิเคราะห์และวิจัยตลาด</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-10-22" 
+                             data-enddate="2025-01-31" 
+                             data-id="3" 
+                             data-color="#ff595e" 
+                             title="การสำรวจพื้นที่และชุมชน" 
+                             style="border-color: #ff595e; top: 170px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">22 ต.ค. 2567 - 31 ม.ค. 2568</div>
+                                <div class="event-description">การสำรวจพื้นที่และชุมชน</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-10-22" 
+                             data-enddate="2024-12-03" 
+                             data-id="4" 
+                             data-color="#ff595e" 
+                             title="การกำหนดกลยุทธ์และแผนการดำเนินงาน" 
+                             style="border-color: #ff595e; top: 250px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">22 ต.ค. 2567 - 3 ธ.ค. 2567</div>
+                                <div class="event-description">การกำหนดกลยุทธ์และแผนการดำเนินงาน</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-12-11" 
+                             data-enddate="2025-01-31" 
+                             data-id="5" 
+                             data-color="#ff595e" 
+                             title="การจัดทำแผนบูรณาการ" 
+                             style="border-color: #ff595e; top: 330px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">11 ธ.ค. 2567 - 31 ม.ค. 2568</div>
+                                <div class="event-description">การจัดทำแผนบูรณาการ</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-10-22" 
+                             data-enddate="2024-12-24" 
+                             data-id="6" 
+                             data-color="#ff595e" 
+                             title="การจัดทำแผนระยะปานกลาง" 
+                             style="border-color: #ff595e; top: 410px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">22 ต.ค. 2567 - 24 ธ.ค. 2567</div>
+                                <div class="event-description">การจัดทำแผนระยะปานกลาง</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-12-24" 
+                             data-enddate="2025-01-15" 
+                             data-id="7" 
+                             data-color="#ff595e" 
+                             title="การประมาณการรายได้และกำหนดนโยบาย" 
+                             style="border-color: #ff595e; top: 490px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ff595e;">24 ธ.ค. 2567 - 15 ม.ค. 2568</div>
+                                <div class="event-description">การประมาณการรายได้และกำหนดนโยบาย</div>
+                            </div>
+                        </div>
+                        <div class="event-bar" 
+                             data-startdate="2024-12-01" 
+                             data-enddate="2025-01-31" 
+                             data-id="8" 
+                             data-color="#ffca3a" 
+                             title="การจัดทำรายละเอียดโปรเจค" 
+                             style="border-color: #ffca3a; top: 570px;">
+                            <div class="event-content">
+                                <div class="event-date" style="color: #ffca3a;">1 ธ.ค. 2567 - 31 ม.ค. 2568</div>
+                                <div class="event-description">การจัดทำรายละเอียดโปรเจค</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -527,130 +667,73 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        // Sample data based on the original calendar
-        const events = [
-            {
-                id: 1,
-                title: 'คณะรัฐมนตรี พิจารณาให้ความเห็นชอบการปรับปรุงปฏิทินงบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569',
-                description: 'คณะรัฐมนตรี พิจารณาให้ความเห็นชอบการปรับปรุงปฏิทินงบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569',
-                start_date: '2024-12-17',
-                end_date: '2024-12-17',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 2,
-                title: 'การพิจารณาทบทวน ปรับปรุงข้อมูล และจัดทำรายงาน เพื่อประกอบการพิจารณาฯ',
-                description: 'การพิจารณาทบทวน ปรับปรุงข้อมูล และจัดทำรายงาน เพื่อประกอบการพิจารณาฯ',
-                start_date: '2024-10-22',
-                end_date: '2025-01-28',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 3,
-                title: 'จังหวัด/กลุ่มจังหวัด และองค์กรปกครองส่วนท้องถิ่น จัดทำงบประมาณรายจ่ายประจำปี พ.ศ. 2569 มิติพื้นที่',
-                description: 'จังหวัด/กลุ่มจังหวัด และองค์กรปกครองส่วนท้องถิ่น จัดทำงบประมาณรายจ่ายประจำปี พ.ศ. 2569 มิติพื้นที่',
-                start_date: '2024-10-22',
-                end_date: '2025-01-31',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 4,
-                title: 'พิจารณาและจัดทำข้อเสนอเป้าหมายและยุทธศาสตร์การจัดสรรงบประมาณฯ และนำเสนอคณะรัฐมนตรี',
-                description: 'พิจารณาและจัดทำข้อเสนอเป้าหมายและยุทธศาสตร์การจัดสรรงบประมาณฯ และนำเสนอคณะรัฐมนตรี',
-                start_date: '2024-10-22',
-                end_date: '2024-12-03',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 5,
-                title: 'การจัดทำงบประมาณรายจ่ายบูรณาการประจำปีงบประมาณ พ.ศ. 2569',
-                description: 'การจัดทำงบประมาณรายจ่ายบูรณาการประจำปีงบประมาณ พ.ศ. 2569',
-                start_date: '2024-12-11',
-                end_date: '2025-01-31',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 6,
-                title: 'จัดทำแผนการคลังระยะปานกลางฯ และเสนอคณะรัฐมนตรี',
-                description: 'จัดทำแผนการคลังระยะปานกลางฯ และเสนอคณะรัฐมนตรี',
-                start_date: '2024-10-22',
-                end_date: '2024-12-24',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 7,
-                title: 'พิจารณาประมาณการรายได้ กำหนดนโยบาย กรอบวงเงินฯ และนำเสนอคณะรัฐมนตรี',
-                description: 'พิจารณาประมาณการรายได้ กำหนดนโยบาย กรอบวงเงินฯ และนำเสนอคณะรัฐมนตรี',
-                start_date: '2024-12-24',
-                end_date: '2025-01-15',
-                color: '#ff595e',
-                category: 'budget_review'
-            },
-            {
-                id: 8,
-                title: 'หน่วยรับงบประมาณ จัดทำรายละเอียดคำของบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569',
-                description: 'หน่วยรับงบประมาณ จัดทำรายละเอียดคำของบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2569',
-                start_date: '2024-12-01',
-                end_date: '2025-01-31',
-                color: '#ffca3a',
-                category: 'budget_preparation'
-            }
-        ];
-
         $(document).ready(function() {
-            populateEvents();
-            initializeInteractions();
+            // Initialize calendar
+            initializeCalendar();
+            
+            // Share functionality
+            initializeShareFunctionality();
+            
+            // Popup functionality
+            initializePopupFunctionality();
+            
+            // Read more functionality
+            initializeReadMoreFunctionality();
         });
 
-        function populateEvents() {
-            const sidebarContainer = $('#sidebar-events');
-            const timelineContainer = $('#timeline-events');
-            
-            events.forEach((event, index) => {
-                // Add to sidebar
-                const sidebarHtml = `
-                    <div class="event-item" data-event-id="${event.id}">
-                        <div class="event-number">${index + 1}</div>
-                        <div class="event-date">${formatThaiDateRange(event.start_date, event.end_date)}</div>
-                        <div class="event-description">${event.description}</div>
-                        <div class="read-more" data-event-id="${event.id}">อ่านต่อ...</div>
-                    </div>
-                `;
-                sidebarContainer.append(sidebarHtml);
-                
-                // Add to timeline
-                const timelineHtml = `
-                    <div class="event-bar" 
-                         data-startdate="${event.start_date}" 
-                         data-enddate="${event.end_date}" 
-                         data-id="${event.id}" 
-                         data-color="${event.color}" 
-                         title="${event.description}" 
-                         style="border-color: ${event.color}; top: ${index * 60 + 10}px;">
-                        <div class="event-content">
-                            <div class="event-date" style="color: ${event.color};">${formatThaiDateRange(event.start_date, event.end_date)}</div>
-                            <div class="event-description">${event.description}</div>
-                        </div>
-                    </div>
-                `;
-                timelineContainer.append(timelineHtml);
-            });
-            
+        function initializeCalendar() {
+            // Calculate timeline positions for events
             calculateTimelinePositions();
+            
+            // Handle window resize
+            $(window).resize(function() {
+                calculateTimelinePositions();
+            });
         }
 
         function calculateTimelinePositions() {
-            const timelineWidth = $('.timeline-grid').width();
+            const timelineContainer = $('.timeline-grid');
+            const timelineWidth = timelineContainer.width();
             
-            // Define the timeline period (October 2024 to September 2025)
-            const startDate = new Date('2024-10-01');
-            const endDate = new Date('2025-09-30');
+            // Get timeline period from data attributes
+            const startDateStr = timelineContainer.data('start-date');
+            const endDateStr = timelineContainer.data('end-date');
+            
+            if (!startDateStr || !endDateStr) {
+                console.warn('Timeline dates not found, using default period');
+                // Fallback to default period
+                const startDate = new Date('2024-10-01');
+                const endDate = new Date('2025-09-30');
+                const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+                const pixelsPerDay = timelineWidth / totalDays;
+                
+                $('.event-bar').each(function() {
+                    const $this = $(this);
+                    const eventStartDateStr = $this.data('startdate');
+                    const eventEndDateStr = $this.data('enddate');
+                    
+                    if (eventStartDateStr && eventEndDateStr) {
+                        const eventStartDate = new Date(eventStartDateStr);
+                        const eventEndDate = new Date(eventEndDateStr);
+                        
+                        const daysFromStart = Math.ceil((eventStartDate - startDate) / (1000 * 60 * 60 * 24));
+                        const eventDuration = Math.ceil((eventEndDate - eventStartDate) / (1000 * 60 * 60 * 24)) + 1;
+                        
+                        const leftPosition = Math.max(0, daysFromStart * pixelsPerDay);
+                        const eventWidth = Math.max(150, eventDuration * pixelsPerDay);
+                        
+                        $this.css({
+                            'left': `${leftPosition}px`,
+                            'width': `${eventWidth}px`
+                        });
+                    }
+                });
+                return;
+            }
+            
+            // Use dynamic timeline period
+            const startDate = new Date(startDateStr);
+            const endDate = new Date(endDateStr);
             const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
             
             // Calculate pixels per day
@@ -658,12 +741,12 @@
             
             $('.event-bar').each(function() {
                 const $this = $(this);
-                const startDateStr = $this.data('startdate');
-                const endDateStr = $this.data('enddate');
+                const eventStartDateStr = $this.data('startdate');
+                const eventEndDateStr = $this.data('enddate');
                 
-                if (startDateStr && endDateStr) {
-                    const eventStartDate = new Date(startDateStr);
-                    const eventEndDate = new Date(endDateStr);
+                if (eventStartDateStr && eventEndDateStr) {
+                    const eventStartDate = new Date(eventStartDateStr);
+                    const eventEndDate = new Date(eventEndDateStr);
                     
                     // Calculate position from timeline start
                     const daysFromStart = Math.ceil((eventStartDate - startDate) / (1000 * 60 * 60 * 24));
@@ -671,48 +754,121 @@
                     
                     // Calculate position and width
                     const leftPosition = Math.max(0, daysFromStart * pixelsPerDay);
-                    const eventWidth = Math.max(100, eventDuration * pixelsPerDay);
+                    const eventWidth = Math.max(150, eventDuration * pixelsPerDay);
                     
                     // Apply styles
                     $this.css({
                         'left': `${leftPosition}px`,
                         'width': `${eventWidth}px`
                     });
+                    
+                    // Add hover effect
+                    $this.hover(
+                        function() {
+                            $(this).addClass('active');
+                        },
+                        function() {
+                            $(this).removeClass('active');
+                        }
+                    );
                 }
             });
         }
 
-        function initializeInteractions() {
-            // Event click handlers
-            $('.event-item, .event-bar').click(function() {
-                const eventId = $(this).data('event-id') || $(this).data('id');
-                showEventDetails(eventId);
+        function initializeShareFunctionality() {
+            // Share button click
+            $('.sharedEmbed').click(function() {
+                $('#divShared').slideToggle();
             });
+            
+            // Close share panel
+            $('.closeShared').click(function() {
+                $('#divShared').slideUp();
+            });
+            
+            // Copy link functionality
+            $('#btnCopyLink').click(function() {
+                const linkInput = $('#txtLink');
+                linkInput.select();
+                document.execCommand('copy');
+                
+                // Show feedback
+                const originalText = $(this).text();
+                $(this).text('คัดลอกแล้ว!');
+                setTimeout(() => {
+                    $(this).text(originalText);
+                }, 2000);
+            });
+        }
 
-            // Popup close handlers
-            $('.close_popup_gantt_chart').click(closePopup);
+        function initializePopupFunctionality() {
+            // Close popup when clicking outside
             $('.popup_gantt_chart').click(function(e) {
                 if (e.target === this) {
                     closePopup();
                 }
             });
-
-            // Share functionality
-            $('.sharedEmbed').click(function() {
-                alert('ฟีเจอร์แชร์ - สามารถคัดลอกลิงก์หน้านี้ได้');
+            
+            // Close popup with close button
+            $('.close_popup_gantt_chart').click(function() {
+                closePopup();
             });
+            
+            // Close popup with Escape key
+            $(document).keyup(function(e) {
+                if (e.keyCode === 27) { // Escape key
+                    closePopup();
+                }
+            });
+        }
 
-            // Window resize handler
-            $(window).resize(function() {
-                calculateTimelinePositions();
+        function initializeReadMoreFunctionality() {
+            // Read more button click
+            $('.read-more').click(function() {
+                const eventId = $(this).data('event-id');
+                showEventDetails(eventId);
+            });
+            
+            // Timeline event click
+            $('.event-bar').click(function() {
+                const eventId = $(this).data('id');
+                showEventDetails(eventId);
+            });
+            
+            // Sidebar event click
+            $('.event-item').click(function() {
+                const eventId = $(this).data('event-id');
+                showEventDetails(eventId);
             });
         }
 
         function showEventDetails(eventId) {
-            const event = events.find(e => e.id == eventId);
-            if (event) {
-                $('.popup_gantt_chart .b-date').text(formatThaiDateRange(event.start_date, event.end_date));
-                $('.popup_gantt_chart .b-detail').html(event.description);
+            // Get event data from the DOM - try multiple selectors
+            let $eventElement = $(`.event-bar[data-id="${eventId}"]`);
+            if (!$eventElement.length) {
+                $eventElement = $(`.event-item[data-event-id="${eventId}"]`);
+            }
+            
+            if ($eventElement.length) {
+                let title, dateRange, description;
+                
+                if ($eventElement.hasClass('event-bar')) {
+                    // Timeline event
+                    title = $eventElement.find('.event-description').text();
+                    dateRange = $eventElement.find('.event-date').text();
+                    description = $eventElement.attr('title') || title;
+                } else {
+                    // Sidebar event
+                    title = $eventElement.find('.event-description').text();
+                    dateRange = $eventElement.find('.event-date').text();
+                    description = title;
+                }
+                
+                // Populate popup
+                $('.popup_gantt_chart .b-date').text(dateRange);
+                $('.popup_gantt_chart .b-detail').html(description);
+                
+                // Show popup
                 $('.popup_gantt_chart').fadeIn();
             }
         }
@@ -721,26 +877,57 @@
             $('.popup_gantt_chart').fadeOut();
         }
 
-        function formatThaiDateRange(startDate, endDate) {
-            const start = new Date(startDate);
-            const end = new Date(endDate);
+        // Utility function to format Thai dates
+        function formatThaiDate(dateString) {
+            const date = new Date(dateString);
+            const thaiMonths = [
+                'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+                'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+            ];
             
-            const thaiMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const day = date.getDate();
+            const month = thaiMonths[date.getMonth()];
+            const year = date.getFullYear() + 543; // Convert to Buddhist Era
             
-            const startDay = start.getDate();
-            const startMonth = thaiMonths[start.getMonth()];
-            const startYear = start.getFullYear() + 543;
-            
-            if (startDate === endDate) {
-                return `${startDay} ${startMonth} ${startYear}`;
-            }
-            
-            const endDay = end.getDate();
-            const endMonth = thaiMonths[end.getMonth()];
-            const endYear = end.getFullYear() + 543;
-            
-            return `${startDay} ${startMonth} ${startYear} - ${endDay} ${endMonth} ${endYear}`;
+            return `${day} ${month} ${year}`;
         }
+
+        // Animation on scroll
+        function animateOnScroll() {
+            $('.os-animation').each(function() {
+                const elementTop = $(this).offset().top;
+                const elementBottom = elementTop + $(this).outerHeight();
+                const viewportTop = $(window).scrollTop();
+                const viewportBottom = viewportTop + $(window).height();
+                
+                if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                    $(this).addClass('animated');
+                }
+            });
+        }
+
+        // Initialize scroll animation
+        $(window).scroll(animateOnScroll);
+        animateOnScroll(); // Run once on load
+
+        // Mobile responsive adjustments
+        function adjustForMobile() {
+            if ($(window).width() < 768) {
+                $('.timeline-grid').addClass('mobile-view');
+            } else {
+                $('.timeline-grid').removeClass('mobile-view');
+            }
+        }
+
+        $(window).resize(adjustForMobile);
+        adjustForMobile(); // Run once on load
+
+        // Export functions for global access
+        window.calendarFunctions = {
+            showEventDetails: showEventDetails,
+            closePopup: closePopup,
+            formatThaiDate: formatThaiDate
+        };
     </script>
 </body>
 </html>
